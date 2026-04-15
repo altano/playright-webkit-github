@@ -53,6 +53,8 @@
               export PLAYWRIGHT_BROWSERS_PATH="${pkgs.playwright-driver.browsers}"
               export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
               export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
+              WEBKIT_DISABLE_DMABUF_RENDERER=1
+              LIBGL_ALWAYS_SOFTWARE=1
             '';
           };
         }
