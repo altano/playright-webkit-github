@@ -3,19 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-
-    # Pinned to match @playwright/test version in pnpm-lock.yaml.
-    # When updating @playwright/test, update this tag to match.
-    # Available tags: https://github.com/pietdevries94/playwright-web-flake/tags
-    playwright.url = "github:pietdevries94/playwright-web-flake/1.58.2";
   };
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      playwright,
-    }:
+    { self, nixpkgs }:
     let
       supportedSystems = [
         "x86_64-linux"
@@ -26,17 +17,9 @@
         nixpkgs.lib.genAttrs supportedSystems (
           system:
           f {
-            pkgs = import nixpkgs {
-              inherit system;
-              overlays = [
-                (final: prev: {
-                  inherit (playwright.packages.${system}) playwright-test playwright-driver;
-                })
-              ];
-            };
+            pkgs = import nixpkgs { inherit system; };
           }
         );
-
     in
     {
       devShells = forEachSystem (
