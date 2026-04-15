@@ -47,6 +47,7 @@
               pkgs.nodejs_25
               pkgs.pnpm
               pkgs.nil
+              pkgs.playwright-test
               pkgs.playwright-driver.browsers
             ];
             shellHook = ''
